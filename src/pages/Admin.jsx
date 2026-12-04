@@ -50,9 +50,9 @@ export default function Admin() {
       <header className="sticky top-0 z-30 border-b border-white/10 bg-ink/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 py-4">
           <div className="flex items-center gap-3">
-            <LogoMark size={44} />
+            <LogoMark size={48} />
             <div>
-              <p className="font-display text-xl font-extrabold leading-none">Chuks Designs</p>
+              <p className="font-display text-xl font-extrabold leading-none">Kwangs Digital</p>
               <p className="mt-1 text-[0.65rem] font-bold uppercase tracking-widest text-bone/50">Owner dashboard · {IS_SUPABASE ? "Live" : "Demo mode"}</p>
             </div>
           </div>

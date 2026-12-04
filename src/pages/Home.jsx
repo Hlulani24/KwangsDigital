@@ -77,7 +77,7 @@ function Hero({ liveCount, minPrice }) {
           <div className="spin-slow absolute left-1/2 top-[4%] -z-10 aspect-square w-[96%] -translate-x-1/2 rounded-full border border-white/10" style={{ animationDirection: "reverse", animationDuration: "60s" }} />
           <img
             src="/images/chuks.webp"
-            alt="Chuks, founder of Chuks Designs"
+            alt="Chuks, founder of Kwangs Digital"
             width="760" height="1351"
             fetchpriority="high"
             className="relative mx-auto block h-[420px] w-auto max-w-full object-contain object-top sm:h-[520px] md:h-[640px] lg:h-[720px]"

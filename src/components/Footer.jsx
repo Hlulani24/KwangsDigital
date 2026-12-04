@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="relative z-10 border-t border-white/10 bg-ink">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
         <div>
-          <Logo size={44} />
+          <Logo size={64} />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-bone/60">{BRAND.tagline}. Modern, fast and easy to manage, built for small businesses across South Africa.</p>
           <a href={href("book")} className="btn-sun mt-6 !py-3">Book a free call <ArrowUpRight size={15} /></a>
         </div>

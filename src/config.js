@@ -2,8 +2,8 @@
  * Everything about the business lives here: change it once and the whole site updates.
  */
 export const BRAND = {
-  name: "Chuks Design Solution",
-  short: "Chuks",
+  name: "Kwangs Digital",
+  short: "Kwangs",
   tagline: "Websites & booking systems that win clients",
   owner: "Maluleke Hlulani Light",
 };

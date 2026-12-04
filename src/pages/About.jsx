@@ -21,7 +21,7 @@ export default function About() {
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-14 md:grid-cols-[1fr_1fr] md:px-8 md:pt-20">
         <div className="relative order-2 mx-auto w-full max-w-[420px] md:order-1">
           <div className="blob absolute left-1/2 top-[10%] -z-10 h-[75%] w-[90%] -translate-x-1/2 rounded-full bg-gradient-to-br from-[#3d6bff] via-[#7c4dff] to-[#22d3c5] opacity-60 blur-[60px]" />
-          <img src="/images/chuks.webp" alt="Chuks, founder of Chuks Designs" width="760" height="1351" loading="lazy" className="relative mx-auto h-[500px] w-auto object-contain object-top" style={{ WebkitMaskImage: "linear-gradient(180deg,#000 74%,transparent)", maskImage: "linear-gradient(180deg,#000 74%,transparent)" }} />
+          <img src="/images/chuks.webp" alt="Chuks, founder of Kwangs Digital" width="760" height="1351" loading="lazy" className="relative mx-auto h-[500px] w-auto object-contain object-top" style={{ WebkitMaskImage: "linear-gradient(180deg,#000 74%,transparent)", maskImage: "linear-gradient(180deg,#000 74%,transparent)" }} />
           <div className="glass absolute bottom-[10%] right-0 rounded-2xl px-5 py-4 shadow-2xl">
             <p className="font-display text-3xl font-extrabold leading-none"><Counter to={Math.max(clients.length, 1)} suffix="+" /></p>
             <p className="mt-1 text-xs text-bone/60">live websites built</p>

@@ -27,7 +27,7 @@ export default function AdminLogin({ auth }) {
           <Lock size={22} />
         </span>
         <h1 className="mt-6 font-display text-3xl font-extrabold">Staff login</h1>
-        <p className="mt-2 text-sm text-bone/60">Chuks Designs admin — bookings, packages, clients and messages.</p>
+        <p className="mt-2 text-sm text-bone/60">Kwangs Digital admin — bookings, packages, clients and messages.</p>
 
         {!IS_SUPABASE && !(() => { try { return localStorage.getItem("chuks.demo.passcode"); } catch { return null; } })() && (
           <p className="mt-5 rounded-xl border border-sun/30 bg-sun/10 p-3 text-xs leading-relaxed text-sun">

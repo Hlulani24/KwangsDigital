@@ -1,4 +1,4 @@
-# Chuks Designs — go live
+# Kwangs Digital — go live
 
 **Try it now (no setup):** `npm install` → `npm run dev`. Admin: `#/admin`, passcode `chuks-demo`. Demo mode saves in the browser only.
 
@@ -11,13 +11,3 @@
 5. Open `/#/admin` → Clients & work → **Load starter content**, then upload each client's real logo and screenshot.
 
 Business details (phone, email, call hours, Sunday closed) live in `src/config.js`. Prices are edited in Admin → Packages / Add-ons.
-
-
-
-
-git init
-git branch -M main
-git remote add origin https://github.com/Hlulani24/chuks-designs.git
-git add .
-git commit -m "first commit"
-git push -u origin main

@@ -19,7 +19,7 @@ export default function NavBar({ path }) {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition duration-300 ${solid || open ? "border-b border-white/10 bg-ink/80 backdrop-blur-xl" : "border-b border-transparent"}`}>
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 md:px-8">
-        <Logo size={38} />
+        <Logo size={54} />
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
           {LINKS.map(([to, label]) => (
             <a key={to} href={href(to)} aria-current={path === to ? "page" : undefined} className={`rounded-full px-4 py-2 text-sm font-medium transition ${path === to ? "bg-white/10 text-white" : "text-bone/65 hover:text-white"}`}>
