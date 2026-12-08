@@ -11,3 +11,17 @@
 5. Open `/#/admin` → Clients & work → **Load starter content**, then upload each client's real logo and screenshot.
 
 Business details (phone, email, call hours, Sunday closed) live in `src/config.js`. Prices are edited in Admin → Packages / Add-ons.
+
+## Phone app + notifications (PWA)
+The site is already installable. Real alerts for new bookings/messages need one-time setup:
+
+1. **Make keys** (on your laptop, in any folder): `npx web-push generate-vapid-keys` → you get a Public and a Private key.
+2. **Render** → Environment: add `VITE_VAPID_PUBLIC_KEY` = the **public** key. Redeploy.
+3. **Supabase → SQL Editor**: re-run `supabase/schema.sql` (adds the `push_subscriptions` table).
+4. **Supabase → Edge Functions → Deploy a new function** named `notify-admin`, paste `supabase/functions/notify-admin/index.ts`, and **turn OFF "Verify JWT"**.
+   Edge Functions → Secrets: add `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (the private key stays here only, never in Render), `VAPID_SUBJECT` = `mailto:malulekehlulani06@gmail.com`, `WEBHOOK_SECRET` = any long random text.
+5. **Supabase → Database → Webhooks → Create** two webhooks, both type "Supabase Edge Functions" → `notify-admin`, method POST, event **Insert**, with HTTP header `x-webhook-secret` = your WEBHOOK_SECRET:
+   one on table `bookings`, one on table `enquiries`.
+6. **On each phone**: open the live site → `/#/admin` → sign in → Settings → *Install app* → *Turn on notifications* → *Send test*.
+
+iPhone needs iOS 16.4+ and the app added to the Home Screen first (Safari → Share → Add to Home Screen).

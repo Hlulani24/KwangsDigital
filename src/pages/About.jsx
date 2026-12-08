@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, GraduationCap, Hammer, HeartHandshake, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, GraduationCap, Hammer, HeartHandshake, MapPin, Music, Sparkles, Sprout, Truck, Wrench } from "lucide-react";
 import { href } from "../lib/router.js";
 import { useReveal } from "../hooks/useReveal.js";
 import { useCollection } from "../lib/db.js";
@@ -7,9 +7,13 @@ import Counter from "../components/Counter.jsx";
 import { BRAND, SKILLS } from "../config.js";
 
 const VALUES = [
-  { icon: Sparkles, t: "Modern & polished", d: "Designs that feel premium, with smooth animations that never get in the way." },
-  { icon: Hammer, t: "Built to last", d: "Real databases, secure logins and clean code, not a template that breaks." },
-  { icon: HeartHandshake, t: "You stay in control", d: "A simple dashboard so you can edit your own content, without calling a developer." },
+  { icon: Sparkles, t: "Ideas into live versions", d: "We turn what's in your head into a real website, shop or system your customers can use today." },
+  { icon: HeartHandshake, t: "Client satisfaction first", d: "Our focus is helping you meet your daily objectives with services that are simple and dependable." },
+  { icon: Hammer, t: "Fast, from anywhere", d: "Customers reach you easily, understand what you offer, and order fast, at any time, from any device." },
+];
+
+const CLAN = [
+  [Hammer, "Building"], [Wrench, "Plumbing"], [Sprout, "Gardening"], [Truck, "Transport"], [Music, "Music"],
 ];
 
 export default function About() {
@@ -21,21 +25,35 @@ export default function About() {
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-14 md:grid-cols-[1fr_1fr] md:px-8 md:pt-20">
         <div className="relative order-2 mx-auto w-full max-w-[420px] md:order-1">
           <div className="blob absolute left-1/2 top-[10%] -z-10 h-[75%] w-[90%] -translate-x-1/2 rounded-full bg-gradient-to-br from-[#3d6bff] via-[#7c4dff] to-[#22d3c5] opacity-60 blur-[60px]" />
-          <img src="/images/chuks.webp" alt="Chuks, founder of Kwangs Digital" width="760" height="1351" loading="lazy" className="relative mx-auto h-[500px] w-auto object-contain object-top" style={{ WebkitMaskImage: "linear-gradient(180deg,#000 74%,transparent)", maskImage: "linear-gradient(180deg,#000 74%,transparent)" }} />
+          <img src="/images/chuks.webp" alt="Maluleke Hlulani, founder of Kwangs Digital" width="760" height="1351" loading="lazy" className="relative mx-auto h-[500px] w-auto object-contain object-top" style={{ WebkitMaskImage: "linear-gradient(180deg,#000 74%,transparent)", maskImage: "linear-gradient(180deg,#000 74%,transparent)" }} />
           <div className="glass absolute bottom-[10%] right-0 rounded-2xl px-5 py-4 shadow-2xl">
             <p className="font-display text-3xl font-extrabold leading-none"><Counter to={Math.max(clients.length, 1)} suffix="+" /></p>
             <p className="mt-1 text-xs text-bone/60">live websites built</p>
           </div>
         </div>
         <div className="order-1 md:order-2">
-          <p className="eyebrow text-sun">About</p>
-          <h1 className="mt-3 font-display text-5xl font-extrabold leading-[1.02] tracking-tight md:text-6xl">Hi, I'm <span className="grad-text">Chuks.</span></h1>
-          <p className="mt-6 text-bone/75 md:text-lg">I'm {BRAND.owner}, a full-stack developer and the person behind {BRAND.name}. I hold a BSc in Computer Science from the University of Venda and I turn what small businesses need into clean, fast websites and booking systems.</p>
-          <p className="mt-4 text-bone/65">I've delivered live systems across healthcare, fashion, tattoo studios, salons, entertainment and social platforms, and I also built enterprise software during a 12-month internship at DTBI Solutions. Every site I build runs on real users, real data and real business logic.</p>
+          <p className="eyebrow text-sun">Our story</p>
+          <h1 className="mt-3 font-display text-[2.4rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">Built on the name <span className="grad-text">Makwanga.</span></h1>
+          <p className="mt-6 text-bone/75 md:text-lg">{BRAND.name} is founded by {BRAND.owner} and built on the name Makwanga, our clan name. For generations, the Makwanga family has been known for skill, hard work and talent across building, plumbing, gardening, transport and music.</p>
+          <p className="mt-4 text-bone/70">{BRAND.name} carries that same spirit into the digital world.</p>
           <p className="mt-4 flex items-center gap-2 text-sm text-bone/55"><MapPin size={15} className="text-sun" /> South Africa · working with clients nationwide</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={href("book")} className="btn-sun">Book a free call <ArrowRight size={16} /></a>
             <a href={href("work")} className="btn-ghost">See my work</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-16 md:px-8">
+        <div className="reveal card p-7 md:p-10">
+          <p className="eyebrow text-sun">The Makwanga spirit</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {CLAN.map(([Icon, t]) => <span key={t} className="flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] py-2.5 pl-3 pr-5 font-display text-sm font-bold"><span className="grid h-8 w-8 place-items-center rounded-full bg-sun/20 text-sun"><Icon size={16} /></span>{t}</span>)}
+            <span className="flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#3d6bff] to-[#8b5cff] py-2.5 pl-3 pr-5 font-display text-sm font-bold"><span className="grid h-8 w-8 place-items-center rounded-full bg-white/20"><Sparkles size={16} /></span>Digital</span>
+          </div>
+          <div className="mt-8 grid gap-6 text-bone/75 md:grid-cols-2">
+            <p>We specialise in turning ideas into live versions. We design and build websites, online shops and digital systems that help businesses present themselves professionally and serve their customers simply and quickly.</p>
+            <p>We are committed to growing businesses digitally, so your customers can reach you easily, understand what you offer, and order your services fast, from anywhere, at any time.</p>
           </div>
         </div>
       </section>

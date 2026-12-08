@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Loader2, KeyRound, UserRound, Mail } from "lucide-react";
 import { IS_SUPABASE } from "../../lib/supabase.js";
+import AppSetup from "./AppSetup.jsx";
 
 export default function SettingsTab({ auth, notify }) {
   const [cur, setCur] = useState("");
@@ -26,6 +27,7 @@ export default function SettingsTab({ auth, notify }) {
 
   return (
     <div className="max-w-xl space-y-8">
+      <AppSetup email={auth.user?.email} notify={notify} />
       <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
         <div className="flex items-center gap-4">
           <span className="grid h-14 w-14 place-items-center rounded-full bg-sun text-ink">

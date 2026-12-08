@@ -10,6 +10,8 @@ import "@fontsource/dm-sans/latin-400.css";
 import "@fontsource/dm-sans/latin-500.css";
 import "@fontsource/dm-sans/latin-700.css";
 import "./index.css";
+import { registerSW } from "./lib/pwa.js";
+registerSW();
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

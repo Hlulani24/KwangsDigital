@@ -85,3 +85,16 @@ grant usage on schema public to anon, authenticated;
 grant select on public.packages, public.addons, public.clients, public.reviews to anon;
 grant insert on public.bookings, public.enquiries to anon;
 grant select, insert, update, delete on public.packages, public.addons, public.clients, public.reviews, public.bookings, public.enquiries to authenticated;
+
+-- ───────────── Push notifications (phone alerts for new bookings & messages) ─────────────
+create table if not exists public.push_subscriptions (
+  endpoint   text primary key,
+  p256dh     text not null,
+  auth       text not null,
+  email      text,
+  created_at timestamptz not null default now()
+);
+alter table public.push_subscriptions enable row level security;
+drop policy if exists "admins manage subscriptions" on public.push_subscriptions;
+create policy "admins manage subscriptions" on public.push_subscriptions for all to authenticated using (public.is_admin()) with check (public.is_admin());
+grant select, insert, update, delete on public.push_subscriptions to authenticated;

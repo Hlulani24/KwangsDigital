@@ -2,10 +2,10 @@
  * Everything about the business lives here: change it once and the whole site updates.
  */
 export const BRAND = {
-  name: "Kwangs Digital",
-  short: "Kwangs",
+  name: "Kwang's Digital",
+  short: "Kwang's",
   tagline: "Websites & booking systems that win clients",
-  owner: "Maluleke Hlulani Light",
+  owner: "Maluleke Hlulani",
 };
 
 export const PHONE = "065 376 4314";

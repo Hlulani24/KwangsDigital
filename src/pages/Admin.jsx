@@ -11,6 +11,7 @@ import { useAuth } from "../hooks/useAuth.js";
 import { useLeads } from "../lib/db.js";
 import { IS_SUPABASE } from "../lib/supabase.js";
 import { href } from "../lib/router.js";
+import { setBadge, useAdminManifest, useInstall, permission } from "../lib/pwa.js";
 
 const TABS = [
   ["dashboard", "Dashboard"],
@@ -34,6 +35,11 @@ export default function Admin() {
     bookings: bookings.leads.filter((l) => l.status === "new").length,
     enquiries: enquiries.leads.filter((l) => l.status === "new").length,
   };
+
+  useAdminManifest();
+  const total = badge.bookings + badge.enquiries;
+  useEffect(() => { setBadge(total); }, [total]);
+  const { installed } = useInstall();
 
   const notify = useCallback((message, kind = "ok") => setToast({ message, kind, id: Date.now() }), []);
   useEffect(() => {
@@ -78,6 +84,11 @@ export default function Admin() {
             <strong>Demo mode.</strong> No database is connected, so everything here is saved in this browser only, and the example bookings are sample data.
             Try editing a package price or adding a client, then open the website to see it. Connect Supabase (see GO-LIVE.md) to make it permanent.
           </p>
+        )}
+        {tab === "dashboard" && (!installed || permission() !== "granted") && (
+          <button onClick={() => setTab("settings")} className="mb-6 flex w-full items-center justify-between gap-3 rounded-2xl border border-sun/30 bg-sun/10 p-4 text-left text-sm font-semibold text-sky-100">
+            <span>Get alerts on your phone: install the app and turn on notifications.</span><span className="shrink-0 text-sun">Set up →</span>
+          </button>
         )}
         {tab === "dashboard" && <DashboardTab go={setTab} notify={notify} />}
         {tab === "bookings" && <BookingsTab notify={notify} />}
