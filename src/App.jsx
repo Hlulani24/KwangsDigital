@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
+import Splash, { shouldSplash } from "./components/Splash.jsx";
+import { useScrollFX } from "./hooks/useScrollFX.js";
 import { useRoute } from "./lib/router.js";
 import { CONFIG_ERROR } from "./lib/supabase.js";
 import ConfigError from "./components/ConfigError.jsx";
@@ -15,16 +17,25 @@ import Admin from "./pages/Admin.jsx";
 
 export default function App() {
   const { path, params } = useRoute();
+  const [splash, setSplash] = useState(() => path !== "admin" && shouldSplash());
+  const [ready, setReady] = useState(!splash);
+  useScrollFX();
   if (CONFIG_ERROR) return <ConfigError message={CONFIG_ERROR} />;
   if (path === "admin") return <Admin />;
 
   const Page = { "": Home, services: Services, work: Work, about: About, book: Book, contact: Contact }[path] || Home;
   return (
     <div className="relative">
-      <NavBar path={path} />
-      <Page params={params} />
-      <Footer />
-      <WhatsAppFloat />
+      {splash && <Splash onReady={() => setReady(true)} onDone={() => setSplash(false)} />}
+      <div id="scroll-progress" aria-hidden="true" />
+      {ready && (
+        <>
+          <NavBar path={path} />
+          <Page params={params} />
+          <Footer />
+          <WhatsAppFloat />
+        </>
+      )}
     </div>
   );
 }

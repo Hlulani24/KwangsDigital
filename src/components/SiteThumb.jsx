@@ -17,7 +17,7 @@ export default function SiteThumb({ client, className = "" }) {
       </div>
       <div className="relative aspect-[16/10] overflow-hidden">
         {shot ? (
-          <img src={shot} alt={`${client.name} website`} className="h-full w-full object-cover object-top" loading="lazy" />
+          <img src={shot} alt={`${client.name} website`} className="shot-scroll h-full w-full object-cover object-top" loading="lazy" />
         ) : (
           <div className="absolute inset-0 p-4" style={{ background: `radial-gradient(120% 90% at 100% 0%, ${b}55, transparent 60%), radial-gradient(90% 80% at 0% 100%, ${a}44, transparent 60%), #0b0f22` }}>
             <div className="flex items-center justify-between">

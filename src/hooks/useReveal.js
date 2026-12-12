@@ -3,7 +3,7 @@ import { useEffect } from "react";
 // Adds the "in" class to any .reveal element as it scrolls into view.
 export function useReveal(deps = []) {
   useEffect(() => {
-    const els = document.querySelectorAll(".reveal:not(.in)");
+    const els = document.querySelectorAll(".reveal:not(.in), .draw:not(.in)");
     if (!("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("in"));
       return;

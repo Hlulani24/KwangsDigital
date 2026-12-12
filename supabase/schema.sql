@@ -11,7 +11,7 @@ returns boolean language sql stable security definer set search_path = public as
 $$;
 
 -- >>> Add the owner, then create the same user under Authentication → Users:
--- insert into public.admins (email) values ('malulekehlulani06@gmail.com') on conflict do nothing;
+insert into public.admins (email) values ('malulekehlulani06@gmail.com') on conflict do nothing;
 
 do $$
 declare t text;

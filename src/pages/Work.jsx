@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { ArrowUpRight, Mail, Phone, Search } from "lucide-react";
 import { useCollection } from "../lib/db.js";
 import { useReveal } from "../hooks/useReveal.js";
-import SiteThumb from "../components/SiteThumb.jsx";
+import ProjectCard from "../components/ProjectCard.jsx";
 import ClientMark from "../components/ClientMark.jsx";
 import Marquee from "../components/Marquee.jsx";
 import { href } from "../lib/router.js";
@@ -51,28 +51,8 @@ export default function Work() {
         {!shown.length ? (
           <p className="mt-16 text-center text-bone/50">No projects match that. Try another category.</p>
         ) : (
-          <div className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-            {shown.map((c, i) => (
-              <article key={c.id} className="group reveal" data-d={i % 3}>
-                <a href={c.url || undefined} target="_blank" rel="noreferrer" aria-label={`Open ${c.name}`} className="block"><SiteThumb client={c} /></a>
-                <div className="mt-5 flex items-center gap-3">
-                  <ClientMark client={c} size={44} rounded="rounded-xl" />
-                  <div className="min-w-0 flex-1">
-                    <h2 className="truncate font-display text-lg font-bold">{c.name}</h2>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-sun">{c.category}</p>
-                  </div>
-                  {c.url && <a href={c.url} target="_blank" rel="noreferrer" aria-label={`Visit ${c.name}`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 transition hover:border-sun hover:bg-sun"><ArrowUpRight size={17} /></a>}
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-bone/60">{c.blurb}</p>
-                {!!c.tags?.length && <div className="mt-3 flex flex-wrap gap-1.5">{c.tags.map((t) => <span key={t} className="rounded-full bg-white/[0.07] px-2.5 py-1 text-[0.68rem] font-medium text-bone/70">{t}</span>)}</div>}
-                {(c.phone || c.email) && (
-                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 border-t border-white/10 pt-3 text-xs text-bone/60">
-                    {c.phone && <a href={`tel:${c.phone.replace(/\s/g, "")}`} className="flex items-center gap-1.5 hover:text-white"><Phone size={12} /> {c.phone}</a>}
-                    {c.email && <a href={`mailto:${c.email}`} className="flex items-center gap-1.5 hover:text-white"><Mail size={12} /> {c.email}</a>}
-                  </div>
-                )}
-              </article>
-            ))}
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {shown.map((c, i) => <ProjectCard key={c.id} client={c} delay={i % 3} full />)}
           </div>
         )}
         <div className="reveal mt-20 text-center">
