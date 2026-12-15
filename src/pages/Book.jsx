@@ -124,6 +124,8 @@ export default function Book({ params }) {
       <section className="mx-auto max-w-7xl px-5 pb-32 pt-14 md:px-8 md:pt-20 lg:pb-24">
         <p className="eyebrow text-sun">Book a free call</p>
         <h1 className="mt-3 font-display text-[2.4rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-7xl">Let's plan <span className="grad-text">your website.</span></h1>
+        <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-bone/70 md:text-lg">Pick a time below, or skip the form and
+          <a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost !px-5 !py-2.5 text-sm"><MessageCircle size={16} /> message us on WhatsApp</a></p>
         {result?.conflict && <p role="alert" className="mt-6 rounded-xl border border-ruby/40 bg-ruby/10 p-4 text-sm font-semibold text-ruby">Sorry, someone just took that time. Please pick another slot below.</p>}
 
         <form onSubmit={onSubmit} className="mt-12 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-14">

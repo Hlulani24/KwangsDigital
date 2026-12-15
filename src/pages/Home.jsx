@@ -63,7 +63,7 @@ function Hero({ liveCount, minPrice }) {
           </p>
           <div className="mt-8 flex flex-wrap gap-3" style={{ animation: "wordUp .9s 1.05s backwards" }}>
             <a href={href("book")} className="btn-sun !px-7 !py-4 text-base">Book a free call <ArrowRight size={18} /></a>
-            <a href={href("work")} className="btn-ghost !px-7 !py-4 text-base">See our work</a>
+            <a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost !px-7 !py-4 text-base"><MessageCircle size={18} /> Message us on WhatsApp</a>
           </div>
           <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6" style={{ animation: "wordUp .9s 1.2s backwards" }}>
             {[[<Counter key="a" to={liveCount} suffix="+" />, "Live websites"], [<span key="b">100%</span>, "Mobile-friendly"], [<span key="c">{fmtMoney(minPrice)}</span>, "Packages from"]].map(([v, l]) => (
@@ -80,14 +80,11 @@ function Hero({ liveCount, minPrice }) {
           <div className="blob absolute left-1/2 top-[8%] -z-10 h-[78%] w-[88%] -translate-x-1/2 rounded-full bg-gradient-to-br from-[#3d6bff] via-[#7c4dff] to-[#22d3c5] opacity-70 blur-[70px]" />
           <div className="spin-slow absolute left-1/2 top-[14%] -z-10 aspect-square w-[78%] -translate-x-1/2 rounded-full border border-dashed border-white/25" />
           <div className="spin-slow absolute left-1/2 top-[4%] -z-10 aspect-square w-[96%] -translate-x-1/2 rounded-full border border-white/10" style={{ animationDirection: "reverse", animationDuration: "60s" }} />
-          <img
-            src="/images/chuks.webp"
-            alt="Chuks, founder of Kwangs Digital"
-            width="760" height="1351"
-            fetchpriority="high"
-            className="relative mx-auto block h-[420px] w-auto max-w-full object-contain object-top sm:h-[520px] md:h-[640px] lg:h-[720px]"
-            style={{ WebkitMaskImage: "linear-gradient(180deg,#000 72%,transparent 100%)", maskImage: "linear-gradient(180deg,#000 72%,transparent 100%)" }}
-          />
+          <div className="hero-logo-wrap" aria-hidden="true">
+            <span className="hero-ring r1" /><span className="hero-ring r2" /><span className="hero-ring r3" />
+            <span className="hero-core" />
+            <img src="/images/kd-mark.png" alt="" className="hero-logo" width="300" height="250" fetchpriority="high" />
+          </div>
           <div className="glass floaty absolute left-0 top-[16%] flex items-center gap-3 rounded-2xl px-4 py-3 shadow-2xl md:-left-4">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal/20 text-teal"><CheckCircle2 size={18} /></span>
             <span className="text-xs leading-tight"><b className="block text-sm text-white">New booking</b><span className="text-bone/60">Business site · Tue 10:00</span></span>
@@ -179,7 +176,7 @@ export default function Home() {
           <SectionTitle eyebrow="Pricing" center sub="Clear prices. Pick a package, add what you need, and book a free call. No hidden costs.">
             Simple packages, <span className="grad-text">honest prices.</span>
           </SectionTitle>
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 xl:grid-cols-4 xl:items-stretch">
+          <div className="mx-auto mt-16 grid max-w-6xl gap-6 md:grid-cols-3 xl:items-stretch">
             {packages.map((p, i) => <PackageCard key={p.id} pkg={p} delay={i} />)}
           </div>
           <p className="reveal mt-8 text-center text-sm text-bone/50">Need extra pages, a logo or hosting set-up? <a href={href("services")} className="font-semibold text-sun hover:underline">See add-ons</a></p>
@@ -271,7 +268,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8">
         <div className="reveal relative overflow-hidden rounded-[2rem] border border-white/15 p-8 text-center md:p-16" style={{ background: "radial-gradient(90% 120% at 0% 0%, rgba(61,107,255,.5), transparent 60%), radial-gradient(80% 100% at 100% 100%, rgba(139,92,255,.5), transparent 60%), #0b0f22" }}>
           <h2 className="mx-auto max-w-3xl font-display text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">Ready to get your business <span className="grad-text">online?</span></h2>
-          <p className="mx-auto mt-5 max-w-xl text-bone/70 md:text-lg">Book a free call and walk away with a clear plan and a clear price.</p>
+          <p className="mx-auto mt-5 max-w-xl text-bone/70 md:text-lg">Book a free call, or just send us a message on WhatsApp. Either way you walk away with a clear plan and a clear price.</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <a href={href("book")} className="btn-sun !px-8 !py-4 text-base">Book a free call <ArrowRight size={18} /></a>
             <a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost !px-8 !py-4 text-base"><MessageCircle size={18} /> WhatsApp me</a>

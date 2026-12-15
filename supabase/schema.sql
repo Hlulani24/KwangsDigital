@@ -11,12 +11,12 @@ returns boolean language sql stable security definer set search_path = public as
 $$;
 
 -- >>> Add the owner, then create the same user under Authentication → Users:
-insert into public.admins (email) values ('malulekehlulani06@gmail.com') on conflict do nothing;
+-- insert into public.admins (email) values ('malulekehlulani06@gmail.com') on conflict do nothing;
 
 do $$
 declare t text;
 begin
-  foreach t in array array['packages','addons','clients','reviews'] loop
+  foreach t in array array['packages','addons','clients','reviews','team'] loop
     execute format('create table if not exists public.%I (id text primary key, sort integer not null default 0, visible boolean not null default true, data jsonb not null default ''{}''::jsonb, updated_at timestamptz not null default now())', t);
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists "public reads visible" on public.%I', t);
@@ -82,9 +82,9 @@ revoke all on function public.booked_slots() from public;
 grant execute on function public.booked_slots() to anon, authenticated;
 
 grant usage on schema public to anon, authenticated;
-grant select on public.packages, public.addons, public.clients, public.reviews to anon;
+grant select on public.packages, public.addons, public.clients, public.reviews, public.team to anon;
 grant insert on public.bookings, public.enquiries to anon;
-grant select, insert, update, delete on public.packages, public.addons, public.clients, public.reviews, public.bookings, public.enquiries to authenticated;
+grant select, insert, update, delete on public.packages, public.addons, public.clients, public.reviews, public.team, public.bookings, public.enquiries to authenticated;
 
 -- ───────────── Push notifications (phone alerts for new bookings & messages) ─────────────
 create table if not exists public.push_subscriptions (

@@ -20,6 +20,7 @@ const SCHEMAS = {
     fields: [
       { k: "name", label: "Package name", type: "text", required: true, ph: "e.g. Starter" },
       { k: "price", label: "Price (R). Leave empty for “Custom quote”", type: "number" },
+      { k: "priceNote", label: "Small note under the price (optional)", type: "text", ph: "e.g. once-off price, or from · quoted after a call" },
       { k: "pageLabel", label: "Pages label", type: "text", ph: "e.g. 4 pages" },
       { k: "blurb", label: "Short description", type: "textarea" },
       { k: "features", label: "What's included (one per line)", type: "lines", rows: 6 },
@@ -30,11 +31,12 @@ const SCHEMAS = {
     label: "Add-on", plural: "Add-ons",
     intro: "Extras clients can tick on the booking form (extra pages, logo, hosting…). The total updates automatically.",
     title: (x) => x.name, sub: (x) => `+ ${fmtMoney(x.price)} ${x.note || ""}${x.multi ? " · can add several" : ""}`,
-    blank: { name: "", price: 300, note: "once-off", multi: false },
+    blank: { name: "", price: 300, note: "once-off", desc: "", multi: false },
     fields: [
       { k: "name", label: "Name", type: "text", required: true },
       { k: "price", label: "Price (R)", type: "number" },
       { k: "note", label: "Note", type: "text", ph: "e.g. per page, once-off, per month" },
+      { k: "desc", label: "Explanation shown on the Services page (optional)", type: "textarea" },
       { k: "multi", label: "Client can add several (like extra pages)", type: "toggle" },
     ],
   },
@@ -56,6 +58,18 @@ const SCHEMAS = {
       { k: "phone", label: "Client phone (optional)", type: "text" },
       { k: "email", label: "Client email (optional)", type: "text" },
       { k: "featured", label: "Feature on the home page", type: "toggle" },
+    ],
+  },
+  team: {
+    label: "Team member", plural: "Team",
+    intro: "The people shown under “Meet the team” on the About page. Add a photo, name and role for every member.",
+    title: (x) => x.name, sub: (x) => x.role || "",
+    blank: { name: "", role: "", bio: "", photo: [] },
+    photos: [{ k: "photo", label: "Photo (a clear head-and-shoulders picture works best)", max: 1, size: 900 }],
+    fields: [
+      { k: "name", label: "Full name", type: "text", required: true },
+      { k: "role", label: "Role", type: "text", ph: "e.g. Founder & Lead Developer" },
+      { k: "bio", label: "Short bio", type: "textarea" },
     ],
   },
   reviews: {

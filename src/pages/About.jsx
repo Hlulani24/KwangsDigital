@@ -1,10 +1,11 @@
 import React from "react";
-import { ArrowRight, GraduationCap, Hammer, HeartHandshake, MapPin, Music, Sparkles, Sprout, Truck, Wrench } from "lucide-react";
+import { ArrowRight, Clock, Eye, GraduationCap, KeyRound, Users, Hammer, HeartHandshake, MapPin, Music, Sparkles, Sprout, Truck, Wrench } from "lucide-react";
 import { href } from "../lib/router.js";
 import { useReveal } from "../hooks/useReveal.js";
 import { useCollection } from "../lib/db.js";
 import Counter from "../components/Counter.jsx";
-import { BRAND, SKILLS } from "../config.js";
+import Tilt from "../components/Tilt.jsx";
+import { BRAND, SKILLS, waLink } from "../config.js";
 
 const VALUES = [
   { icon: Sparkles, t: "Ideas into live versions", d: "We turn what's in your head into a real website, shop or system your customers can use today." },
@@ -18,15 +19,20 @@ const CLAN = [
 
 export default function About() {
   const { items: clients } = useCollection("clients");
-  useReveal([clients.length]);
+  const { items: team } = useCollection("team");
+  useReveal([clients.length, team.length]);
   return (
     <main className="page-in relative pt-[72px]">
       <div className="mesh absolute inset-x-0 top-0 -z-10 h-[700px]" />
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-14 md:grid-cols-[1fr_1fr] md:px-8 md:pt-20">
         <div className="relative order-2 mx-auto w-full max-w-[420px] md:order-1">
           <div className="blob absolute left-1/2 top-[10%] -z-10 h-[75%] w-[90%] -translate-x-1/2 rounded-full bg-gradient-to-br from-[#3d6bff] via-[#7c4dff] to-[#22d3c5] opacity-60 blur-[60px]" />
-          <img src="/images/chuks.webp" alt="Maluleke Hlulani, founder of Kwangs Digital" width="760" height="1351" loading="lazy" className="relative mx-auto h-[500px] w-auto object-contain object-top" style={{ WebkitMaskImage: "linear-gradient(180deg,#000 74%,transparent)", maskImage: "linear-gradient(180deg,#000 74%,transparent)" }} />
-          <div className="glass absolute bottom-[10%] right-0 rounded-2xl px-5 py-4 shadow-2xl">
+          <div className="hero-logo-wrap" aria-hidden="true">
+            <span className="hero-ring r1" /><span className="hero-ring r2" /><span className="hero-ring r3" />
+            <span className="hero-core" />
+            <img src="/images/kd-mark.png" alt="" className="hero-logo" width="300" height="250" />
+          </div>
+          <div className="glass absolute bottom-[4%] right-0 rounded-2xl px-5 py-4 shadow-2xl">
             <p className="font-display text-3xl font-extrabold leading-none"><Counter to={Math.max(clients.length, 1)} suffix="+" /></p>
             <p className="mt-1 text-xs text-bone/60">live websites built</p>
           </div>
@@ -35,11 +41,11 @@ export default function About() {
           <p className="eyebrow text-sun">Our story</p>
           <h1 className="mt-3 font-display text-[2.4rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">Built on the name <span className="grad-text">Makwanga.</span></h1>
           <p className="mt-6 text-bone/75 md:text-lg">{BRAND.name} is founded by {BRAND.owner} and built on the name Makwanga, our clan name. For generations, the Makwanga family has been known for skill, hard work and talent across building, plumbing, gardening, transport and music.</p>
-          <p className="mt-4 text-bone/70">{BRAND.name} carries that same spirit into the digital world.</p>
+          <p className="mt-4 text-bone/70">{BRAND.name} carries that same spirit into the digital world: <strong className="text-white">we build websites and systems with the same pride our family puts into everything it makes.</strong></p>
           <p className="mt-4 flex items-center gap-2 text-sm text-bone/55"><MapPin size={15} className="text-sun" /> South Africa · working with clients nationwide</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={href("book")} className="btn-sun">Book a free call <ArrowRight size={16} /></a>
-            <a href={href("work")} className="btn-ghost">See my work</a>
+            <a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost">Message us on WhatsApp</a>
           </div>
         </div>
       </section>
@@ -58,7 +64,56 @@ export default function About() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-20 md:px-8">
+
+      <section className="mx-auto max-w-7xl px-5 pb-16 md:px-8">
+        <p className="reveal eyebrow text-sun">What you can expect</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            [Clock, "A reply within 24 hours", "Every call booking and message gets a personal answer."],
+            [Eye, "A preview before we build", "You see how your site will look and approve it first."],
+            [KeyRound, "You stay in control", "A simple dashboard so you can change prices, photos and bookings yourself."],
+            [Users, "One team, start to finish", "The person you speak to on the call is the person who builds your site."],
+          ].map(([Icon, t, d], i) => (
+            <div key={t} className="reveal" data-d={i} data-fx="zoom"><Tilt max={7} className="card h-full p-6">
+              <Icon size={22} className="text-sun" />
+              <h3 className="mt-4 font-display text-lg font-bold">{t}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-bone/60">{d}</p>
+            </Tilt></div>
+          ))}
+        </div>
+      </section>
+
+      {!!team.length && (
+        <section className="relative overflow-hidden border-y border-white/10 bg-white/[0.02] py-20 md:py-28">
+          <div className="orb -left-24 top-10 h-72 w-72 bg-[#3d6bff]/25" />
+          <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+            <p className="reveal eyebrow text-sun">The people behind it</p>
+            <h2 className="reveal mt-3 font-display text-4xl font-extrabold tracking-tight md:text-6xl" data-d="1">Meet the <span className="grad-text">team.</span></h2>
+            <div className="mt-12 flex flex-wrap justify-center gap-6">
+              {team.map((m, i) => {
+                const img = m.photo?.[0]?.src;
+                return (
+                  <article key={m.id} className="reveal w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]" data-d={i % 3} data-fx="zoom">
+                    <Tilt max={6} className="overflow-hidden rounded-[1.6rem] border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.015] transition-colors hover:border-sun/50">
+                      <div className="relative aspect-[4/5] overflow-hidden" style={{ background: "radial-gradient(90% 70% at 50% 0%, rgb(124 77 255 / .35), transparent 70%), #0b0f22" }}>
+                        {img ? <img src={img} alt={m.name} loading="lazy" className="h-full w-full object-cover object-top" /> : <span className="grid h-full w-full place-items-center font-display text-7xl font-extrabold text-white/30">{(m.name || "?").split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>}
+                        <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b0f22] to-transparent" />
+                      </div>
+                      <div className="p-6">
+                        <h3 className="font-display text-xl font-bold">{m.name}</h3>
+                        <p className="mt-1 text-xs font-bold uppercase tracking-wider text-sun">{m.role}</p>
+                        {m.bio && <p className="mt-3 text-sm leading-relaxed text-bone/60">{m.bio}</p>}
+                      </div>
+                    </Tilt>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8">
         <div className="grid gap-5 md:grid-cols-3">
           {VALUES.map(({ icon: Icon, t, d }, i) => (
             <div key={t} className="card reveal p-7" data-d={i}>

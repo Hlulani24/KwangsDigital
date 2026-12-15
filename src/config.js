@@ -17,6 +17,8 @@ export const SOCIALS = {
   whatsapp: `https://wa.me/${WHATSAPP_NUMBER}`,
   email: `mailto:${EMAIL}`,
   github: "https://Hlulani05.github.io",
+  // Replace with your exact Facebook page link (open the page on Facebook and copy the address).
+  facebook: "https://www.facebook.com/search/pages/?q=Kwangs%20Digital",
 };
 
 // Free-call booking: which hours can clients choose, and how far ahead?

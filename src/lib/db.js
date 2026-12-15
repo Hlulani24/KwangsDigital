@@ -12,10 +12,11 @@ import { SEED, demoBookings } from "../data/seed.js";
  *   id text · sort int · visible bool · data jsonb   — so adding a field never needs a migration.
  */
 
-export const COLLECTIONS = ["packages", "addons", "clients", "reviews"];
+export const COLLECTIONS = ["packages", "addons", "clients", "reviews", "team"];
 const LS = {
-  packages: "chuks.demo.packages.v1",
-  addons: "chuks.demo.addons.v1",
+  packages: "chuks.demo.packages.v2",
+  addons: "chuks.demo.addons.v2",
+  team: "chuks.demo.team.v1",
   clients: "chuks.demo.clients.v1",
   reviews: "chuks.demo.reviews.v1",
   leads: "chuks.demo.leads.v1",

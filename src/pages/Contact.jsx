@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Check, Clock, Loader2, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Check, Clock, Facebook, Loader2, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useReveal } from "../hooks/useReveal.js";
 import { submitLead } from "../lib/leads.js";
 import { BRAND, EMAIL, LOCATION, PHONE, SOCIALS, waLink } from "../config.js";
@@ -24,6 +24,7 @@ export default function Contact() {
     [MessageCircle, "WhatsApp", PHONE, waLink(), true],
     [Phone, "Call", PHONE, `tel:${PHONE.replace(/\s/g, "")}`],
     [Mail, "Email", EMAIL, SOCIALS.email],
+    [Facebook, "Facebook", "Kwangs Digital", SOCIALS.facebook, true],
   ];
 
   return (

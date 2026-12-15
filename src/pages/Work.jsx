@@ -6,6 +6,7 @@ import ProjectCard from "../components/ProjectCard.jsx";
 import ClientMark from "../components/ClientMark.jsx";
 import Marquee from "../components/Marquee.jsx";
 import { href } from "../lib/router.js";
+import { waLink } from "../config.js";
 
 export default function Work() {
   const { items: clients } = useCollection("clients");
@@ -57,7 +58,7 @@ export default function Work() {
         )}
         <div className="reveal mt-20 text-center">
           <p className="font-display text-2xl font-bold md:text-3xl">Want your business here next?</p>
-          <a href={href("book")} className="btn-sun mt-6 !px-8 !py-4 text-base">Book a free call</a>
+          <div className="mt-6 flex flex-wrap justify-center gap-3"><a href={href("book")} className="btn-sun !px-8 !py-4 text-base">Book a free call</a><a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost !px-8 !py-4 text-base">Message us on WhatsApp</a></div>
         </div>
       </section>
     </main>

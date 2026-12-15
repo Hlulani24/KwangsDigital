@@ -19,6 +19,7 @@ const TABS = [
   ["packages", "Packages"],
   ["addons", "Add-ons"],
   ["clients", "Clients & work"],
+  ["team", "Team"],
   ["reviews", "Testimonials"],
   ["enquiries", "Messages"],
   ["settings", "Settings"],
@@ -92,7 +93,7 @@ export default function Admin() {
         )}
         {tab === "dashboard" && <DashboardTab go={setTab} notify={notify} />}
         {tab === "bookings" && <BookingsTab notify={notify} />}
-        {["packages", "addons", "clients", "reviews"].includes(tab) && <CollectionTab key={tab} name={tab} notify={notify} />}
+        {["packages", "addons", "clients", "reviews", "team"].includes(tab) && <CollectionTab key={tab} name={tab} notify={notify} />}
         {tab === "enquiries" && <EnquiriesTab notify={notify} />}
         {tab === "settings" && <SettingsTab auth={auth} notify={notify} />}
       </div>
