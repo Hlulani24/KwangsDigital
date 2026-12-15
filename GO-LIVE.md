@@ -27,3 +27,4 @@ The site is already installable. Real alerts for new bookings/messages need one-
 6. **On each phone**: open the live site → `/#/admin` → sign in → Settings → *Install app* → *Turn on notifications* → *Send test*.
 
 iPhone needs iOS 16.4+ and the app added to the Home Screen first (Safari → Share → Add to Home Screen).
+
