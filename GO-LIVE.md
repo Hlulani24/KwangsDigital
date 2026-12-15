@@ -1,3 +1,5 @@
+> **Easiest database set-up:** open `supabase/kwangs-digital-database.sql`, paste all of it into Supabase → SQL Editor and press Run. It creates every table, the security rules, the admin (kwangsdigital@gmail.com) and the starter content. Then add that same email and a password under Authentication → Users.
+
 # Kwangs Digital — go live
 
 **Try it now (no setup):** `npm install` → `npm run dev`. Admin: `#/admin`, passcode `chuks-demo`. Demo mode saves in the browser only.
