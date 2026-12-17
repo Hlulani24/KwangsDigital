@@ -11,12 +11,12 @@ export default function Footer() {
         <div>
           <Logo size={64} />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-bone/60">{BRAND.tagline}. Modern, fast and easy to manage, built for small businesses across South Africa.</p>
-          <a href={href("book")} className="btn-sun mt-6 !py-3">Request a Quote or WhatsApp us <ArrowUpRight size={15} /></a>
+          <a href={href("book")} className="btn-sun mt-6 !py-3">Request a quote or WhatsApp us <ArrowUpRight size={15} /></a>
         </div>
         <div>
           <p className="eyebrow text-bone/40">Explore</p>
           <ul className="mt-4 space-y-3 text-sm">
-            {[["services", "Services & pricing"], ["work", "Our work"], ["about", "About"], ["book", "Book a call"], ["contact", "Contact"], ["admin", "Owner login"]].map(([to, l]) => (
+            {[["services", "Services & pricing"], ["work", "Our work"], ["about", "About"], ["book", "Request a quote"], ["contact", "Contact"], ["admin", "Owner login"]].map(([to, l]) => (
               <li key={to}><a href={href(to)} className="text-bone/75 transition hover:text-white">{l}</a></li>
             ))}
           </ul>
@@ -34,7 +34,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-5 text-xs text-bone/40 sm:flex-row md:px-8">
-          <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved. <span className="opacity-40">· build {typeof __BUILD__ !== "undefined" ? __BUILD__ : "dev"}</span></p>
           <p>Designed &amp; built by {BRAND.owner}</p>
         </div>
       </div>

@@ -20,7 +20,7 @@ export default function PackageCard({ pkg, delay = 0, onChoose, selected = false
       <p className="mt-6 font-display text-sm font-bold uppercase tracking-[0.2em] text-sun">{pkg.name}</p>
       <p className="mt-3 font-display font-extrabold tracking-tight">
         {priced ? <span className="text-[2.5rem] leading-none text-white xl:text-[2.2rem] 2xl:text-[2.5rem]">{fmtMoney(pkg.price)}</span> : <span className="text-4xl text-white">Custom</span>}
-        {priced && <span className="mt-1 block font-sans text-xs font-semibold tracking-normal text-bone/45">once-off price</span>}
+        {priced && <span className="mt-1 block font-sans text-xs font-semibold tracking-normal text-bone/45">{pkg.priceNote || "once-off price"}</span>}
       </p>
       <p className="mt-3 inline-flex w-fit rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-bone/80">{pkg.pageLabel || (pkg.pages ? `${pkg.pages} pages` : "Tailored scope")}</p>
       <p className="mt-4 text-sm leading-relaxed text-bone/65">{pkg.blurb}</p>

@@ -58,7 +58,7 @@ export default function Work() {
         )}
         <div className="reveal mt-20 text-center">
           <p className="font-display text-2xl font-bold md:text-3xl">Want your business here next?</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3"><a href={href("book")} className="btn-sun !px-8 !py-4 text-base">Book a free call</a><a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost !px-8 !py-4 text-base">Message us on WhatsApp</a></div>
+          <div className="mt-6 flex flex-wrap justify-center gap-3"><a href={href("book")} className="btn-sun !px-8 !py-4 text-base">Request a free quote</a><a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost !px-8 !py-4 text-base">Message us on WhatsApp</a></div>
         </div>
       </section>
     </main>

@@ -27,7 +27,7 @@ export default function Services() {
         <h1 className="reveal mt-3 max-w-4xl font-display text-[2.4rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-7xl" data-d="1">
           Pick a package. <span className="grad-text">Get online.</span>
         </h1>
-        <p className="reveal mt-6 max-w-2xl text-bone/70 md:text-lg" data-d="2">Choose the number of pages and features you need. Add extras if you want them, then book a free call to get started.</p>
+        <p className="reveal mt-6 max-w-2xl text-bone/70 md:text-lg" data-d="2">Choose the number of pages and features you need. Add extras if you want them, then request a free quote to get started.</p>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-20 pt-10 md:px-8">
@@ -94,7 +94,7 @@ export default function Services() {
                 </li>
               ))}
             </ol>
-            <p className="mt-7 flex items-start gap-2 rounded-xl bg-white/[0.05] p-4 text-xs text-bone/60"><Wifi size={14} className="mt-0.5 shrink-0 text-sun" /> Works on Android and iPhone (iPhone needs iOS 16.4 or newer and the site added to the Home Screen). Alerts need a dashboard, so this add-on suits the Starter package and up.</p>
+            <p className="mt-7 flex items-start gap-2 rounded-xl bg-white/[0.05] p-4 text-xs text-bone/60"><Wifi size={14} className="mt-0.5 shrink-0 text-sun" /> Works on Android and iPhone (iPhone needs iOS 16.4 or newer and the site added to the Home Screen). Alerts need a dashboard, which is included in Business & Booking. On Starter, add the Product dashboard first.</p>
             <a href={href("book")} className="btn-sun mt-6 w-full">Add the Web App to my package <ArrowRight size={16} /></a>
           </div>
         </div>

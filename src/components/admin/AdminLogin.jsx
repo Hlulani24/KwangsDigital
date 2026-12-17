@@ -3,6 +3,7 @@ import { Lock, Loader2 } from "lucide-react";
 import { IS_SUPABASE } from "../../lib/supabase.js";
 import { DEMO_PASSCODE } from "../../hooks/useAuth.js";
 import { href } from "../../lib/router.js";
+import PasswordInput from "./PasswordInput.jsx";
 
 export default function AdminLogin({ auth }) {
   const [email, setEmail] = useState("");
@@ -48,8 +49,7 @@ export default function AdminLogin({ auth }) {
               className="field"
             />
           )}
-          <input
-            type="password"
+          <PasswordInput
             required
             autoComplete="current-password"
             value={password}

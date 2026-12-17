@@ -22,9 +22,9 @@ export default function About() {
   const { items: team } = useCollection("team");
   useReveal([clients.length, team.length]);
   return (
-    <main className="page-in relative pt-[72px]">
+    <main className="page-in relative overflow-x-clip pt-[72px]">
       <div className="mesh absolute inset-x-0 top-0 -z-10 h-[700px]" />
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-14 md:grid-cols-[1fr_1fr] md:px-8 md:pt-20">
+      <section className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 pb-16 pt-14 md:grid-cols-[1fr_1fr] md:px-8 md:pt-20">
         <div className="relative order-2 mx-auto w-full max-w-[420px] md:order-1">
           <div className="blob absolute left-1/2 top-[10%] -z-10 h-[75%] w-[90%] -translate-x-1/2 rounded-full bg-gradient-to-br from-[#3d6bff] via-[#7c4dff] to-[#22d3c5] opacity-60 blur-[60px]" />
           <div className="hero-logo-wrap" aria-hidden="true">
@@ -39,12 +39,12 @@ export default function About() {
         </div>
         <div className="order-1 md:order-2">
           <p className="eyebrow text-sun">Our story</p>
-          <h1 className="mt-3 font-display text-[2.4rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">Built on the name <span className="grad-text">Makwanga.</span></h1>
+          <h1 className="mt-3 font-display text-[1.95rem] font-extrabold leading-[1.1] tracking-tight min-[400px]:text-[2.3rem] sm:text-5xl md:text-6xl break-words">Built on the name <span className="grad-text">Makwanga.</span></h1>
           <p className="mt-6 text-bone/75 md:text-lg">{BRAND.name} is founded by {BRAND.owner} and built on the name Makwanga, our clan name. For generations, the Makwanga family has been known for skill, hard work and talent across building, plumbing, gardening, transport and music.</p>
           <p className="mt-4 text-bone/70">{BRAND.name} carries that same spirit into the digital world: <strong className="text-white">we build websites and systems with the same pride our family puts into everything it makes.</strong></p>
           <p className="mt-4 flex items-center gap-2 text-sm text-bone/55"><MapPin size={15} className="text-sun" /> South Africa · working with clients nationwide</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={href("book")} className="btn-sun">Book a free call <ArrowRight size={16} /></a>
+            <a href={href("book")} className="btn-sun">Request a free quote <ArrowRight size={16} /></a>
             <a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost">Message us on WhatsApp</a>
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function About() {
         <p className="reveal eyebrow text-sun">What you can expect</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            [Clock, "A reply within 24 hours", "Every call booking and message gets a personal answer."],
+            [Clock, "A reply within 24 hours", "Every quote request and message gets a personal answer."],
             [Eye, "A preview before we build", "You see how your site will look and approve it first."],
             [KeyRound, "You stay in control", "A simple dashboard so you can change prices, photos and bookings yourself."],
             [Users, "One team, start to finish", "The person you speak to on the call is the person who builds your site."],

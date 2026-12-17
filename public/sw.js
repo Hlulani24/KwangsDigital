@@ -1,5 +1,5 @@
 /* Kwangs Digital service worker: makes the site installable, caches the app shell, and shows push notifications. */
-const CACHE = "kd-shell-v1";
+const CACHE = "kd-shell-v2";
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();

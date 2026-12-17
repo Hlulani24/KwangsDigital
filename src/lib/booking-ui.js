@@ -19,7 +19,7 @@ const when = (b) => `${fmtDate(b.booking_date, { weekday: "long", day: "numeric"
 
 export const MESSAGES = {
   confirm: (b) =>
-    `Hi ${b.name}, it's ${BRAND.name}. Thanks for your request for the ${b.package || "website"} package${b.business ? ` for ${b.business}` : ""}. Your free call is booked for ${when(b)}. I'll message you here just before. Anything you'd like me to look at beforehand (logos, photos, sites you like) can be sent on this chat.`,
+    `Hi ${b.name}, it's ${BRAND.name}. Thanks for your quote request for the ${b.package || "website"} package${b.business ? ` for ${b.business}` : ""}. Your free call is booked for ${when(b)}. I'll message you here just before. Anything you'd like me to look at beforehand (logos, photos, sites you like) can be sent on this chat.`,
   reminder: (b) =>
     `Hi ${b.name}, a quick reminder from ${BRAND.name}: our call is ${relDay(b.booking_date).toLowerCase()} at ${b.booking_time}. Need another time? Just reply here.`,
   followup: (b) =>
