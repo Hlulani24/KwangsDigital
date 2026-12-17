@@ -62,7 +62,7 @@ function Hero({ liveCount, minPrice }) {
             {BRAND.name} designs and builds modern websites and online booking systems for small businesses, with a simple dashboard so <strong className="text-white">you</strong> stay in control.
           </p>
           <div className="mt-8 flex flex-wrap gap-3" style={{ animation: "wordUp .9s 1.05s backwards" }}>
-            <a href={href("book")} className="btn-sun !px-7 !py-4 text-base">Book a free call <ArrowRight size={18} /></a>
+            <a href={href("book")} className="btn-sun !px-7 !py-4 text-base">Request a Quote <ArrowRight size={18} /></a>
             <a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost !px-7 !py-4 text-base"><MessageCircle size={18} /> Message us on WhatsApp</a>
           </div>
           <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6" style={{ animation: "wordUp .9s 1.2s backwards" }}>
