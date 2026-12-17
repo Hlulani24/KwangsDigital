@@ -34,7 +34,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-5 text-xs text-bone/40 sm:flex-row md:px-8">
-          <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved. <span className="opacity-40">· build {typeof __BUILD__ !== "undefined" ? __BUILD__ : "dev"}</span></p>
+          <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
           <p>Designed &amp; built by {BRAND.owner}</p>
         </div>
       </div>
