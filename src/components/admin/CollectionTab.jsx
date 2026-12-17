@@ -20,7 +20,6 @@ const SCHEMAS = {
     fields: [
       { k: "name", label: "Package name", type: "text", required: true, ph: "e.g. Starter" },
       { k: "price", label: "Price (R). Leave empty for “Custom quote”", type: "number" },
-      { k: "priceNote", label: "Small note under the price (optional)", type: "text", ph: "e.g. once-off price, or from · quoted after a call" },
       { k: "pageLabel", label: "Pages label", type: "text", ph: "e.g. 4 pages" },
       { k: "blurb", label: "Short description", type: "textarea" },
       { k: "features", label: "What's included (one per line)", type: "lines", rows: 6 },

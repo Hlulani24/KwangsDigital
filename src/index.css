@@ -179,7 +179,7 @@ img { -webkit-user-drag: none; }
 .group:hover .shot-scroll { object-position: bottom; }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash-halo, .splash-ring, .sheen::before, .tilt { animation: none !important; transition: none !important; }
+  .splash-logo, .splash-halo, .splash-ring, .sheen::before, .tilt { animation: none !important; transition: none !important; }
   .draw { transform: none; transition: none; }
   .reveal[data-fx] { transform: none; filter: none; }
 }
@@ -194,5 +194,4 @@ img { -webkit-user-drag: none; }
 .hero-ring.r2 { inset: -2%; border-color: rgb(139 92 255 / .28); animation: spinSlow 50s linear infinite reverse; }
 .hero-ring.r3 { inset: 20%; border-color: rgb(34 211 197 / .3); animation: spinSlow 20s linear infinite; }
 .hero-ring::after { content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; border-radius: 9999px; background: #7ee8dc; box-shadow: 0 0 14px #7ee8dc; }
-/* The logo keeps its spin even when a phone asks for reduced motion (it is the brand), but the quiet rings and glow stop. */
-@media (prefers-reduced-motion: reduce) { .hero-core, .hero-ring { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hero-logo, .hero-core, .hero-ring { animation: none !important; } }

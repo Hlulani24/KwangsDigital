@@ -94,7 +94,7 @@ export default function Services() {
                 </li>
               ))}
             </ol>
-            <p className="mt-7 flex items-start gap-2 rounded-xl bg-white/[0.05] p-4 text-xs text-bone/60"><Wifi size={14} className="mt-0.5 shrink-0 text-sun" /> Works on Android and iPhone (iPhone needs iOS 16.4 or newer and the site added to the Home Screen). Alerts need a dashboard, which is included in Business & Booking. On Starter, add the Product dashboard first.</p>
+            <p className="mt-7 flex items-start gap-2 rounded-xl bg-white/[0.05] p-4 text-xs text-bone/60"><Wifi size={14} className="mt-0.5 shrink-0 text-sun" /> Works on Android and iPhone (iPhone needs iOS 16.4 or newer and the site added to the Home Screen). Alerts need a dashboard, so this add-on suits the Starter package and up.</p>
             <a href={href("book")} className="btn-sun mt-6 w-full">Add the Web App to my package <ArrowRight size={16} /></a>
           </div>
         </div>

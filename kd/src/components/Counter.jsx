@@ -6,7 +6,8 @@ export default function Counter({ to = 0, suffix = "", duration = 1400 }) {
   const [n, setN] = useState(to);
   useEffect(() => {
     const el = ref.current;
-    if (!el || !("IntersectionObserver" in window) || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    // Can't (or shouldn't) animate: just show the real number, and keep it current when it changes.
+    if (!el || !("IntersectionObserver" in window) || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setN(to); return; }
     setN(0);
     let raf;
     const io = new IntersectionObserver(([e]) => {

@@ -27,5 +27,3 @@ services:
         sync: false
       - key: VITE_EMAILJS_CONTACT_TEMPLATE_ID
         sync: false
-      - key: VITE_VAPID_PUBLIC_KEY
-        sync: false

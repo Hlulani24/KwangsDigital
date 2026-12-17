@@ -1,5 +1,3 @@
-> **Easiest database set-up:** open `supabase/kwangs-digital-database.sql`, paste all of it into Supabase → SQL Editor and press Run. It creates every table, the security rules, the admin (kwangsdigital@gmail.com) and the starter content. Then add that same email and a password under Authentication → Users.
-
 # Kwangs Digital — go live
 
 **Try it now (no setup):** `npm install` → `npm run dev`. Admin: `#/admin`, passcode `chuks-demo`. Demo mode saves in the browser only.
@@ -27,4 +25,3 @@ The site is already installable. Real alerts for new bookings/messages need one-
 6. **On each phone**: open the live site → `/#/admin` → sign in → Settings → *Install app* → *Turn on notifications* → *Send test*.
 
 iPhone needs iOS 16.4+ and the app added to the Home Screen first (Safari → Share → Add to Home Screen).
-

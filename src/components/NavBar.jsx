@@ -29,7 +29,7 @@ export default function NavBar({ path }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href={href("book")} className="btn-sun hidden !px-5 !py-2.5 md:inline-flex">Book a call <ArrowUpRight size={15} /></a>
+          <a href={href("book")} className="btn-sun hidden !px-5 !py-2.5 md:inline-flex">Request a Quote <ArrowUpRight size={15} /></a>
           <button onClick={() => setOpen((o) => !o)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full border border-white/15 md:hidden">
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -40,7 +40,7 @@ export default function NavBar({ path }) {
           {LINKS.map(([to, label]) => (
             <a key={to} href={href(to)} className="block border-b border-white/10 py-4 font-display text-2xl font-bold">{label}</a>
           ))}
-          <a href={href("book")} className="btn-sun mt-5 w-full">Book a free call</a>
+          <a href={href("book")} className="btn-sun mt-5 w-full">Request a Quote</a>
           <a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost mt-3 w-full">Or message us on WhatsApp</a>
         </nav>
       )}

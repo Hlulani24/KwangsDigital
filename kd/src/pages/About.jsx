@@ -44,7 +44,7 @@ export default function About() {
           <p className="mt-4 text-bone/70">{BRAND.name} carries that same spirit into the digital world: <strong className="text-white">we build websites and systems with the same pride our family puts into everything it makes.</strong></p>
           <p className="mt-4 flex items-center gap-2 text-sm text-bone/55"><MapPin size={15} className="text-sun" /> South Africa · working with clients nationwide</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={href("book")} className="btn-sun">Book a free call <ArrowRight size={16} /></a>
+            <a href={href("book")} className="btn-sun">Request a free quote <ArrowRight size={16} /></a>
             <a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost">Message us on WhatsApp</a>
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function About() {
         <p className="reveal eyebrow text-sun">What you can expect</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            [Clock, "A reply within 24 hours", "Every call booking and message gets a personal answer."],
+            [Clock, "A reply within 24 hours", "Every quote request and message gets a personal answer."],
             [Eye, "A preview before we build", "You see how your site will look and approve it first."],
             [KeyRound, "You stay in control", "A simple dashboard so you can change prices, photos and bookings yourself."],
             [Users, "One team, start to finish", "The person you speak to on the call is the person who builds your site."],

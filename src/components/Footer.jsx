@@ -11,7 +11,7 @@ export default function Footer() {
         <div>
           <Logo size={64} />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-bone/60">{BRAND.tagline}. Modern, fast and easy to manage, built for small businesses across South Africa.</p>
-          <a href={href("book")} className="btn-sun mt-6 !py-3">Book a call or WhatsApp us <ArrowUpRight size={15} /></a>
+          <a href={href("book")} className="btn-sun mt-6 !py-3">Request a Quote or WhatsApp us <ArrowUpRight size={15} /></a>
         </div>
         <div>
           <p className="eyebrow text-bone/40">Explore</p>

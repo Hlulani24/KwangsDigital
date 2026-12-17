@@ -10,7 +10,7 @@ export function shouldSplash() {
 /** Intro screen: spinning KD logo + welcome text, then reveals the site. Shown once per visit. */
 export default function Splash({ onReady, onDone }) {
   const [out, setOut] = useState(false);
-  const total = reduced() ? 3200 : 4400;
+  const total = reduced() ? 1400 : 4400;
 
   useEffect(() => {
     // warm the hero image while the intro plays

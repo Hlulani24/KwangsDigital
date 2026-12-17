@@ -62,7 +62,7 @@ function Hero({ liveCount, minPrice }) {
             {BRAND.name} designs and builds modern websites and online booking systems for small businesses, with a simple dashboard so <strong className="text-white">you</strong> stay in control.
           </p>
           <div className="mt-8 flex flex-wrap gap-3" style={{ animation: "wordUp .9s 1.05s backwards" }}>
-            <a href={href("book")} className="btn-sun !px-7 !py-4 text-base">Book a free call <ArrowRight size={18} /></a>
+            <a href={href("book")} className="btn-sun !px-7 !py-4 text-base">Request a free quote <ArrowRight size={18} /></a>
             <a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost !px-7 !py-4 text-base"><MessageCircle size={18} /> Message us on WhatsApp</a>
           </div>
           <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6" style={{ animation: "wordUp .9s 1.2s backwards" }}>
@@ -173,7 +173,7 @@ export default function Home() {
       <section className="relative overflow-hidden border-y border-white/10 bg-gradient-to-b from-white/[0.03] to-transparent py-24 md:py-32">
         <div className="orb left-1/4 top-0 h-80 w-80 bg-[#3d6bff]/25" /><div className="orb right-1/4 bottom-0 h-80 w-80 bg-[#22d3c5]/15" style={{ animationDelay: "-5s" }} />
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionTitle eyebrow="Pricing" center sub="Clear prices. Pick a package, add what you need, and book a free call. No hidden costs.">
+          <SectionTitle eyebrow="Pricing" center sub="Clear prices. Pick a package, add what you need, and request a free quote. No hidden costs.">
             Simple packages, <span className="grad-text">honest prices.</span>
           </SectionTitle>
           <div className="mx-auto mt-16 grid max-w-6xl gap-6 md:grid-cols-3 xl:items-stretch">
@@ -268,9 +268,9 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8">
         <div className="reveal relative overflow-hidden rounded-[2rem] border border-white/15 p-8 text-center md:p-16" style={{ background: "radial-gradient(90% 120% at 0% 0%, rgba(61,107,255,.5), transparent 60%), radial-gradient(80% 100% at 100% 100%, rgba(139,92,255,.5), transparent 60%), #0b0f22" }}>
           <h2 className="mx-auto max-w-3xl font-display text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">Ready to get your business <span className="grad-text">online?</span></h2>
-          <p className="mx-auto mt-5 max-w-xl text-bone/70 md:text-lg">Book a free call, or just send us a message on WhatsApp. Either way you walk away with a clear plan and a clear price.</p>
+          <p className="mx-auto mt-5 max-w-xl text-bone/70 md:text-lg">Request a free quote, or just send us a message on WhatsApp. Either way you walk away with a clear plan and a clear price.</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <a href={href("book")} className="btn-sun !px-8 !py-4 text-base">Book a free call <ArrowRight size={18} /></a>
+            <a href={href("book")} className="btn-sun !px-8 !py-4 text-base">Request a free quote <ArrowRight size={18} /></a>
             <a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost !px-8 !py-4 text-base"><MessageCircle size={18} /> WhatsApp me</a>
           </div>
         </div>

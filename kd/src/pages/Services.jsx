@@ -27,7 +27,7 @@ export default function Services() {
         <h1 className="reveal mt-3 max-w-4xl font-display text-[2.4rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-7xl" data-d="1">
           Pick a package. <span className="grad-text">Get online.</span>
         </h1>
-        <p className="reveal mt-6 max-w-2xl text-bone/70 md:text-lg" data-d="2">Choose the number of pages and features you need. Add extras if you want them, then book a free call to get started.</p>
+        <p className="reveal mt-6 max-w-2xl text-bone/70 md:text-lg" data-d="2">Choose the number of pages and features you need. Add extras if you want them, then request a free quote to get started.</p>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-20 pt-10 md:px-8">

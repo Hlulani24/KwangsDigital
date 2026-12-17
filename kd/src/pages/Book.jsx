@@ -63,7 +63,7 @@ export default function Book({ params }) {
   const prettyDate = (d) => fmtDate(d, { weekday: "long", day: "numeric", month: "long" });
   const addonText = chosenAddons.map((a) => `${a.name}${a.qty > 1 ? ` x${a.qty}` : ""}`).join(", ");
   const summary = () =>
-    `Hi ${BRAND.name}, I'd like to book a free call:\n• Package: ${pkg?.name}${quoted ? " (quote)" : ` (${fmtMoney(pkg.price)})`}` +
+    `Hi ${BRAND.name}, I'd like to request a quote:\n• Package: ${pkg?.name}${quoted ? " (quote)" : ` (${fmtMoney(pkg.price)})`}` +
     (addonText ? `\n• Add-ons: ${addonText}` : "") +
     (estimate != null ? `\n• Estimate: ${fmtMoney(estimate)}` : "") +
     `\n• Business: ${f.business || "—"} (${f.project_type})\n• ${prettyDate(date)} at ${time}` +
@@ -98,9 +98,9 @@ export default function Book({ params }) {
         <div className="mesh absolute inset-x-0 top-0 -z-10 h-[600px]" />
         <section className="mx-auto max-w-2xl px-5 pb-24 pt-16 md:pt-24">
           <span className="grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-[#3d6bff] to-[#22d3c5]" style={{ animation: "pop .6s backwards" }}><Check size={38} /></span>
-          <h1 className="mt-7 font-display text-5xl font-extrabold leading-none tracking-tight md:text-6xl">{ok ? <>You're <span className="grad-text">booked in.</span></> : "One more step"}</h1>
+          <h1 className="mt-7 font-display text-5xl font-extrabold leading-none tracking-tight md:text-6xl">{ok ? <>Quote <span className="grad-text">requested.</span></> : "One more step"}</h1>
           <p className="mt-5 text-bone/70 md:text-lg">
-            {ok ? "Thanks! I'll WhatsApp you to confirm your free call. Nothing is paid on this site." : "We couldn't save that online. Tap the button below and your request goes straight to me on WhatsApp."}
+            {ok ? "Thanks! I'll WhatsApp you to confirm your free call and send your quote. Nothing is paid on this site." : "We couldn't save that online. Tap the button below and your request goes straight to me on WhatsApp."}
           </p>
           {result.demo && <p className="mt-4 rounded-xl border border-sun/30 bg-sun/10 p-3 text-xs text-sun">Demo mode: this booking is stored in this browser only so you can see it in the admin panel.</p>}
           <div className="card mt-8 space-y-3 p-6 text-sm">
@@ -122,7 +122,7 @@ export default function Book({ params }) {
     <main className="page-in relative pt-[72px]">
       <div className="mesh absolute inset-x-0 top-0 -z-10 h-[560px]" />
       <section className="mx-auto max-w-7xl px-5 pb-32 pt-14 md:px-8 md:pt-20 lg:pb-24">
-        <p className="eyebrow text-sun">Book a free call</p>
+        <p className="eyebrow text-sun">Request a free quote</p>
         <h1 className="mt-3 font-display text-[2.4rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-7xl">Let's plan <span className="grad-text">your website.</span></h1>
         <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-bone/70 md:text-lg">Pick a time below, or skip the form and
           <a href={waLink()} target="_blank" rel="noreferrer" className="btn-ghost !px-5 !py-2.5 text-sm"><MessageCircle size={16} /> message us on WhatsApp</a></p>
@@ -183,7 +183,7 @@ export default function Book({ params }) {
               <input value={f.reference} onChange={set("reference")} placeholder="Website you like or your current website (optional)" className="field mt-3" />
             </Step>
 
-            <Step n={4} icon={CalendarDays} title="Pick a time for your free call" hint="A short call to talk through your project. Sundays are closed.">
+            <Step n={4} icon={CalendarDays} title="Pick a time for a quick call" hint="A short call to talk through your project. Sundays are closed.">
               <div className="grid gap-5 md:grid-cols-[1.1fr_1fr]">
                 <Calendar value={date} onChange={(d) => { setDate(d); setTime(""); }} isFull={dayFull} />
                 <div>
@@ -221,7 +221,7 @@ export default function Book({ params }) {
               </dl>
               <div className="p-6 pt-0">
                 <button disabled={!ready || busy} className="btn-sun w-full !py-4 text-base disabled:cursor-not-allowed disabled:opacity-45">
-                  {busy ? <Loader2 size={18} className="animate-spin" /> : <CalendarDays size={18} />} Book my free call
+                  {busy ? <Loader2 size={18} className="animate-spin" /> : <CalendarDays size={18} />} Request my free quote
                 </button>
                 {!ready && <p className="mt-3 text-center text-xs text-bone/45">Choose a date &amp; time and add your name and number.</p>}
                 <p className="mt-3 text-center text-xs leading-relaxed text-bone/45">No payment is taken on this site.</p>

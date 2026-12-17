@@ -12,14 +12,14 @@ export const SEED = {
       price: 1500,
       pages: 4,
       pageLabel: "4 pages",
-      blurb: "A clean, fast website to get your business online. We keep it updated for you, or add the product dashboard and do it yourself.",
+      blurb: "A clean, fast website with a simple dashboard to manage your products. Orders arrive on your WhatsApp.",
       features: [
         "Home, Products, About & Contact pages",
+        "Owner dashboard: upload, edit and delete products",
         "Customers order straight to your WhatsApp",
         "Mobile-friendly modern design",
         "Contact form & call buttons",
         "Basic Google search set-up",
-        "We update it for you: 2 free updates a month for 3 months",
       ],
       popular: false,
     }),
@@ -41,9 +41,8 @@ export const SEED = {
     }),
     mk("custom", 2, {
       name: "Professional",
-      price: 5500,
+      price: null,
       pages: null,
-      priceNote: "from · final price quoted after a free call",
       pageLabel: "Built around you",
       blurb: "A complete e-commerce or custom system with its own admin dashboard, built to your exact needs.",
       features: [
@@ -59,19 +58,15 @@ export const SEED = {
   ],
 
   addons: [
-    mk("extra-page", 2, { name: "Extra page", price: 300, note: "per page", multi: true }),
-    mk("logo", 3, { name: "Logo & brand kit", price: 600, note: "once-off", multi: false }),
-    mk("domain", 4, { name: "Domain & hosting set-up", price: 400, note: "once-off", multi: false }),
-    mk("gallery", 5, { name: "Photo gallery you can edit", price: 500, note: "once-off", multi: false }),
-    mk("dashboard", 0, {
-      name: "Product dashboard", price: 1000, note: "once-off", multi: false,
-      desc: "Manage your own shop. Log in from your phone to add, edit and delete products, change prices and photos, and mark items out of stock. Customers still order on your WhatsApp. Includes up to 30 products.",
-    }),
-    mk("webapp", 1, {
+    mk("extra-page", 1, { name: "Extra page", price: 300, note: "per page", multi: true }),
+    mk("logo", 2, { name: "Logo & brand kit", price: 600, note: "once-off", multi: false }),
+    mk("domain", 3, { name: "Domain & hosting set-up", price: 400, note: "once-off", multi: false }),
+    mk("gallery", 4, { name: "Photo gallery you can edit", price: 500, note: "once-off", multi: false }),
+    mk("webapp", 0, {
       name: "Web App (install on phone)", price: 900, note: "once-off", multi: false,
       desc: "Turn your website into an installable app, just like Kwangs Digital. Customers and staff add it to their home screen, it opens full-screen like a real app, and you get a notification with a count when a new booking or message arrives.",
     }),
-    mk("care", 6, { name: "Monthly care plan", price: 250, note: "per month", multi: false }),
+    mk("care", 5, { name: "Monthly care plan", price: 250, note: "per month", multi: false }),
   ],
 
   clients: [
